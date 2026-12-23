@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a1028">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>えりいちゃんと 芦毛のおさんぽ</title>
+<meta name="claude:search" content="スマホで遊べるミニゲーム。えりいちゃんが白っぽい芦毛の馬「しらたま」に乗って、シャル（白いマルチーズ）とチャチャ（茶色のタイニープードル）といっしょにおさんぽします。しらたまの揺れにあわせて、画面の左（うしろへ）と右（まえへ）を押して体重をかけ、落ちないようにバランスをとります。石・水たまり・丸太・風・ちょうちょ・にんじん・わんこのこうたいなどが起きます。歌舞伎町から公園・河川敷・牧場・お花畑・星の丘へと景色が変わり、落ちずに進んだきょりがスコア。のんびりおさんぽ・ぱかぱか遠出の2モード。BGMはオリジナル曲。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<button id="mute" type="button" aria-label="音">🔊</button>
+<div id="hud" class="hide"><button id="quit" type="button" aria-label="やめる">×</button></div>
+
+<div id="title" class="panel">
+  <div class="box">
+    <canvas id="pic-ride" width="150" height="130"></canvas>
+    <p class="small">えりいちゃんと</p>
+    <h1>芦毛のおさんぽ</h1>
+    <p class="lead">芦毛の<span class="horse-name">しらたま</span>に乗って、シャルとチャチャもいっしょに<br>落ちずにどこまで行けるかな？</p>
+    <ul class="how">
+      <li><span class="horse-name">しらたま</span>はゆらゆら揺れます。画面の<b>左</b>を押すと<b>うしろへ</b>、<b>右</b>を押すと<b>まえへ</b>体重をかけます（パソコンは ← →）</li>
+      <li>えりいちゃんが傾きすぎると、ころんと落ちて<b>ひとやすみ</b>。あせり顔 → あわあわ になったらあぶないサイン</li>
+      <li>石・水たまり・丸太・風でぐらっとします。ちょうちょやにんじんで、<span class="horse-name">しらたま</span>がひと休み</li>
+      <li>ときどき、わんこが<b>こうたい</b>で乗りかえます</li>
+      <li>空を飛んでくるアイテムは<b>タップ</b>でゲット。<b>かざり</b>を集めると4人がおしゃれに。<b>おたすけ</b>アイテムもあるよ</li>
+      <li>進むと はやあし → かけあし に。景色もかわります</li>
+    </ul>
+    <div class="diffs">
+      <button id="btn-easy" class="diff" type="button">のんびり<span class="sub2">おさんぽ</span><span id="best-easy" class="best"></span></button>
+      <button id="btn-busy" class="diff" type="button">ぱかぱか<span class="sub2">遠出</span><span id="best-busy" class="best"></span></button>
+    </div>
+    <button id="meter" class="toggle" type="button">傾きメーター：OFF</button>
+    <p class="note2">ONにすると、えりいちゃんの頭の上に傾きのメーターが出ます</p>
+    <p class="credit">BGM はこのゲームのためのオリジナル曲です</p>
+  </div>
+</div>
+
+<div id="result" class="panel low hide">
+  <div class="box">
+    <h2>ひとやすみ</h2>
+    <p id="r-diff" class="small"></p>
+    <table>
+      <tr class="em"><th>きょり</th><td id="r-dist"></td></tr>
+      <tr><th>なかよしハート</th><td id="r-hearts"></td></tr>
+      <tr><th>わんこのこうたい</th><td id="r-swaps"></td></tr>
+    </table>
+    <div id="r-decos-row" class="hide"><p class="small">あつめたかざり</p><div id="r-decos" class="decos"></div></div>
+    <p id="r-comment" class="comment"></p>
+    <p id="r-best" class="small"></p>
+    <div class="row">
+      <button id="again" type="button">もういちど</button>
+      <button id="to-title" type="button" class="sub">タイトルへ</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/pix.js"></script>
+<script src="js/real.js"></script>
+<script src="js/horse.js"></script>
+<script src="js/erii.js"></script>
+<script src="js/world.js"></script>
+<script src="js/deco.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script>
+  window.TD.G.init();
+  window.TD.G.portrait(document.getElementById('pic-ride'));
+</script>
+</body>
+</html>
